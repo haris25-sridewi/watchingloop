@@ -4,7 +4,7 @@
 enable_airplane_mode() {
     echo "$(date +"%Y-%m-%d %H:%M:%S") - Mengaktifkan mode pesawat..."
     adb shell cmd connectivity airplane-mode enable
-    adb shell settings put global airplane_mode_on 1
+    adb shell settings put global airplane_mode_on 1 && adb shell am broadcast -a android.intent.action.AIRPLANE_MODEsleep 15
     adb shell am broadcast -a android.intent.action.AIRPLANE_MODE
 }
 
@@ -12,7 +12,7 @@ enable_airplane_mode() {
 disable_airplane_mode() {
     echo "$(date +"%Y-%m-%d %H:%M:%S") - Menonaktifkan mode pesawat..."
     adb shell cmd connectivity airplane-mode disable
-    adb shell settings put global airplane_mode_on 0
+    adb shell settings put global airplane_mode_on 0 && adb shell am broadcast -a android.intent.action.AIRPLANE_MODE
     adb shell am broadcast -a android.intent.action.AIRPLANE_MODE
 }
 
